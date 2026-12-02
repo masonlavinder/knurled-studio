@@ -37,13 +37,12 @@ const ON_FILE = [
   },
 ];
 
-/** Working rules, in the operator's own words, tightened. */
 const PRINCIPLES = [
   "Simple is better. You can't put lipstick on a pig.",
-  "Start in black and white. Shapes and outlines. Never start with details.",
   "Never over-optimize something that shouldn't exist.",
   "Work with tools, not around them. Designing around a tool means it is the wrong tool.",
   "Research what you adopt. You have to live with it.",
+  "Never start with details. Products are not valued by their complexity."
 ];
 
 const SETUP = [

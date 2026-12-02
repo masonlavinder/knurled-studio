@@ -1,7 +1,6 @@
 @layer components {
   .back {
     composes: monoLabel from '../../styles/patterns.css';
-    composes: fade from '../../styles/patterns.css';
 
     display: inline-block;
     padding-bottom: var(--space-6);

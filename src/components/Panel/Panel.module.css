@@ -1,24 +1,19 @@
 @layer components {
+  /* A square box with an ink edge. No cut corners, no plate, no lift. */
   .shell {
-    composes: chamferShell from '../../styles/patterns.css';
-
     display: flex;
+    border: var(--edge-weight) solid var(--edge);
+    background: var(--surface-panel);
   }
 
   .face {
-    composes: chamferFace from '../../styles/patterns.css';
-
     flex: 1;
     min-width: 0;
     padding: var(--space-5);
   }
 
-  /* The focus ring lives here, on the face, because clip-path on the shell
-     would clip an outline away entirely. */
   .interactiveFace {
     composes: face;
-    composes: focusInset from '../../styles/patterns.css';
-    composes: fade from '../../styles/patterns.css';
 
     display: block;
     width: 100%;
@@ -27,31 +22,32 @@
     text-decoration: none;
   }
 
-  /* On hover the whole edge snaps to accent and the face takes the accent
-     tint. Not a full flood: a panel carries a part number, a status chip and
-     muted meta, and none of those survive being knocked out of solid accent.
-     Everything stays legible on the tint, so nothing inside has to restyle
-     itself to follow the hover. */
-  .shell:has(> .interactiveFace:hover) {
-    background: var(--surface-accent);
-  }
-
+  /* Hover is an invert, and it is instant: ink ground, paper text. Every
+     colour inside follows, so a part number or a hostname cannot be left
+     behind in a colour that does not read on ink. */
   .interactiveFace:hover {
-    background: var(--surface-tint);
+    background: var(--edge-strong);
+    color: var(--paper);
   }
 
-  /* Tone paints the shell, which is the visible edge around the face.
-     These sit in the components layer, so they win over chamferShell's
-     default edge without needing a more specific selector. */
+  .interactiveFace:hover * {
+    color: var(--paper);
+  }
+
+  .interactiveFace:focus-visible {
+    outline-offset: calc(var(--edge-weight) * -1 - 3px);
+  }
+
+  /* Tone paints the edge. */
   .toneDefault {
-    background: var(--edge);
+    border-color: var(--edge);
   }
 
   .toneAccent {
-    background: var(--lavinder-600);
+    border-color: var(--lavinder-600);
   }
 
   .toneWarn {
-    background: var(--verdigris-700);
+    border-color: var(--verdigris-700);
   }
 }

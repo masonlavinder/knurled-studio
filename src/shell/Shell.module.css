@@ -1,6 +1,5 @@
 @layer components {
-  /* Full width, no gutter of its own. The gutter belongs to the bands
-     below, so the footer rule reaches both edges of the viewport. */
+  /* Full width. The bands below each compose the page column. */
   .shell {
     display: flex;
     flex-direction: column;
@@ -22,82 +21,8 @@
     z-index: var(--z-sticky);
   }
 
-  .header {
-    composes: spread from '../styles/patterns.css';
-    composes: gutter from '../styles/patterns.css';
-
-    align-items: center;
-    padding-block: var(--space-6) var(--space-4);
-  }
-
-  .lockup {
-    composes: row from '../styles/patterns.css';
-    composes: fade from '../styles/patterns.css';
-
-    gap: var(--space-3);
-    text-decoration: none;
-  }
-
-  .wordmark {
-    composes: monoValue from '../styles/patterns.css';
-
-    letter-spacing: var(--track-label);
-    text-transform: uppercase;
-    color: var(--text-primary);
-  }
-
-  .lockup:hover .wordmark {
-    color: var(--text-accent);
-  }
-
-  .nav {
-    composes: row from '../styles/patterns.css';
-
-    flex-wrap: wrap;
-    gap: var(--space-4);
-  }
-
-  .navLink {
-    composes: monoLabel from '../styles/patterns.css';
-    composes: fade from '../styles/patterns.css';
-    composes: underlined from '../styles/patterns.css';
-
-    padding: var(--space-1) var(--space-2);
-    font-size: var(--text-sm);
-    font-weight: 700;
-  }
-
-  .navLink:hover {
-    color: var(--text-primary);
-  }
-
-  /* The current page is a stamped block, not tinted text. */
-  .navLinkActive,
-  .navLinkActive:hover {
-    background: var(--surface-accent);
-    color: var(--text-on-accent);
-  }
-
-  /* Three section names do not fit beside the lockup on a phone. Drop the
-     nav under it as its own row instead of letting it fold into a column. */
-  @media (width <= 40rem) {
-    .header {
-      flex-wrap: wrap;
-      row-gap: var(--space-3);
-    }
-
-    .nav {
-      gap: var(--space-1);
-      margin-left: calc(var(--space-2) * -1);
-    }
-  }
-
-  .wordmark {
-    white-space: nowrap;
-  }
-
   .main {
-    composes: gutter from '../styles/patterns.css';
+    composes: column from '../styles/patterns.css';
 
     flex: 1;
     padding-block: var(--space-10);
@@ -117,6 +42,19 @@
 
   .head {
     padding-bottom: var(--space-8);
+  }
+
+  /* The way back, small and above the heading. There is no header: every
+     page that is not the index carries one of these instead. */
+  .back {
+    composes: monoLabel from '../styles/patterns.css';
+
+    display: inline-block;
+    padding-bottom: var(--space-6);
+  }
+
+  .back:hover {
+    color: var(--text-primary);
   }
 
   .eyebrow {

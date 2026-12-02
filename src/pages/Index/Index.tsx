@@ -1,12 +1,11 @@
 import { catalog } from "../../catalog/index.ts";
 import { cx } from "../../utils/cx.ts";
-import { SpecTable, StatusChip, Window } from "../../components/index.ts";
-import type { CSSProperties, ReactNode } from "react";
+import { SpecTable, StatusChip } from "../../components/index.ts";
+import type { ReactNode } from "react";
 import { Link } from "react-router";
 
 import { LINK_COUNT, POST_COUNT } from "../../utils/counts.ts";
 import { useDocumentTitle } from "../../hooks/useDocumentTitle.ts";
-import { useReveal } from "../../hooks/useReveal.ts";
 import styles from "./Index.module.css";
 import { Lathe } from "./components/Lathe.tsx";
 
@@ -47,7 +46,7 @@ const PRINCIPLES = [
   "Research what you adopt. You have to live with it.",
 ];
 
-const RIG = [
+const SETUP = [
   { label: "Front end", value: "React · TypeScript" },
   { label: "Back end", value: "Python · PostgreSQL" },
   { label: "Also written", value: "Java · Go · C++ · C · R" },
@@ -76,40 +75,8 @@ function pad(n: number): string {
   return String(n).padStart(3, "0");
 }
 
-/** Stagger index for the reveal, as a custom property. */
-function order(i: number): CSSProperties {
-  return { "--i": i } as CSSProperties;
-}
-
-/**
- * The hero name, one span per letter, so each can stamp in on its own beat.
- * The heading keeps its name for assistive technology on the h1 itself; the
- * letters are presentation.
- */
-function Stamped({ lines }: { lines: string[] }) {
-  let beat = 0;
-  return (
-    <h1 className={styles.heroTitle} aria-label={lines.join(" ")}>
-      {lines.map((line) => (
-        <span key={line} className={styles.heroLine} aria-hidden="true">
-          {Array.from(line, (letter, i) => (
-            <span
-              key={`${letter}-${String(i)}`}
-              className={styles.letter}
-              style={order(beat++)}
-            >
-              {letter}
-            </span>
-          ))}
-        </span>
-      ))}
-    </h1>
-  );
-}
-
 interface SectionProps {
   id: string;
-  index: number;
   title: string;
   /** Right-hand note on the heading row: a count, a hint. */
   note?: string;
@@ -117,10 +84,10 @@ interface SectionProps {
 }
 
 /**
- * A numbered section of the page. Focusable so a nav jump can move the
+ * A section of the page. Focusable so a jump to its id can move the
  * keyboard here, not just the viewport.
  */
-function Section({ id, index, title, note, children }: SectionProps) {
+function Section({ id, title, note, children }: SectionProps) {
   return (
     <section
       id={id}
@@ -128,10 +95,7 @@ function Section({ id, index, title, note, children }: SectionProps) {
       tabIndex={-1}
       aria-labelledby={`${id}-title`}
     >
-      <div className={styles.sectionHead} data-reveal="">
-        <span className={styles.sectionIndex}>
-          {String(index).padStart(2, "0")}
-        </span>
+      <div className={styles.sectionHead}>
         <h2 id={`${id}-title`} className={styles.sectionTitle}>
           {title}
         </h2>
@@ -144,90 +108,86 @@ function Section({ id, index, title, note, children }: SectionProps) {
   );
 }
 
+interface RowProps {
+  to: string;
+  /** Left column, mono: a part number, a path. */
+  code: string;
+  name: string;
+  note: string;
+  /** Mono detail: a stack, a count. */
+  meta: string;
+  /** Right-hand end of the row: a status chip, an arrow. */
+  end: ReactNode;
+  shelved?: boolean;
+}
+
+/**
+ * One line of a table, and the whole line is the link. Rows share their
+ * rules with the rows either side.
+ */
+function Row({ to, code, name, note, meta, end, shelved = false }: RowProps) {
+  return (
+    <li>
+      <Link to={to} className={cx(styles.row, shelved && styles.shelved)}>
+        <span className={styles.rowCode}>{code}</span>
+        <h3 className={styles.rowName}>{name}</h3>
+        <p className={styles.rowNote}>{note}</p>
+        <span className={styles.rowMeta}>{meta}</span>
+        <span className={styles.rowEnd}>{end}</span>
+      </Link>
+    </li>
+  );
+}
+
 export function Index() {
   useDocumentTitle("");
-  const ref = useReveal<HTMLDivElement>();
 
   return (
-    <div ref={ref} className={styles.page}>
+    <div className={styles.page}>
       <section className={styles.hero} aria-label="Knurled Studio">
-        <div className={styles.heroText}>
-          <p className={styles.eyebrow}>KS-000 · Personal project studio</p>
-          <Stamped lines={["Knurled", "Studio"]} />
-          <p className={styles.lede}>
-            Knurling — the art and craft of creating texture.
-          </p>
-          <p className={styles.description}>
-            A curated collection of tools and projects from Knurled Studio, a
-            personal project studio by Mason Lavinder.
-          </p>
-          <div className={styles.actions}>
-            <Link
-              to="/#parts"
-              className={cx(styles.action, styles.actionPrimary)}
-            >
-              ↓ The parts
-            </Link>
-            <Link to="/#operator" className={cx(styles.action)}>
-              → The operator
-            </Link>
-          </div>
-        </div>
-
-        <Window
-          className={cx(styles.heroWindow)}
-          title="KS-000 · Lathe"
-          meta={
-            <span className={styles.live}>
-              <span className={styles.lamp} aria-hidden="true">
-                ■
-              </span>{" "}
-              Live
-            </span>
-          }
-        >
+        <h1 className={styles.heroTitle}>
+          <span>Knurled</span> <span>Studio</span>
+        </h1>
+        <p className={styles.lede}>
+          Knurling — the art and craft of creating texture.
+        </p>
+        <p className={styles.description}>
+          A curated collection of tools and projects from Knurled Studio, a
+          personal project studio by{" "}
+          <span className={styles.byline}>Mason Lavinder</span>.
+        </p>
+        <div className={styles.heroLathe}>
           <Lathe />
-        </Window>
+        </div>
       </section>
 
       <Section
         id="parts"
-        index={1}
         title="Parts"
         note={`${pad(entries.length)} on file`}
       >
-        <ul className={styles.grid}>
-          {entries.map((entry, i) => {
-            const shelved = entry.status === "SHELVED";
-            return (
-              <li key={entry.partNumber} data-reveal="" style={order(i)}>
-                <Window
-                  interactive
-                  as={Link}
-                  to={`/tools/${entry.slug}`}
-                  title={entry.partNumber}
-                  meta={`Cut ${entry.firstCut}`}
-                  className={cx(styles.fill, shelved && styles.shelved)}
-                >
-                  <h3 className={styles.name}>{entry.name}</h3>
-                  <p className={styles.tagline}>{entry.tagline}</p>
-                  <div className={styles.meta}>
-                    <span>{entry.stack.join(" · ")}</span>
-                    <StatusChip status={entry.status} />
-                  </div>
-                </Window>
-              </li>
-            );
-          })}
+        <ul className={styles.rows}>
+          {entries.map((entry) => (
+            <Row
+              key={entry.partNumber}
+              to={`/tools/${entry.slug}`}
+              code={entry.partNumber}
+              name={entry.name}
+              note={entry.tagline}
+              meta={[entry.firstCut, ...entry.stack].join(" · ")}
+              end={<StatusChip status={entry.status} />}
+              shelved={entry.status === "SHELVED"}
+            />
+          ))}
         </ul>
       </Section>
 
-      <Section id="operator" index={2} title="Operator">
+      <Section id="operator" title="Operator">
         <div className={styles.operator}>
-          <div className={styles.bio} data-reveal="">
+          <div className={styles.bio}>
             <h3 className={styles.operatorName}>Mason Lavinder</h3>
             <p className={styles.operatorRole}>
-              Founder and full-stack developer. AI applications.
+              Founder and full-stack developer.
             </p>
             <p>
               Aerospace engineering at Virginia Tech, then data science by way
@@ -248,65 +208,49 @@ export function Index() {
             <p>Knurled Studio is the workshop for all of the side projects.</p>
           </div>
 
-          <div data-reveal="" style={order(1)}>
-            <Window title="Rig.spec" meta={`${pad(RIG.length)} rows`}>
-              <SpecTable rows={RIG} />
-            </Window>
+          <div>
+            <h3 className={styles.cellLabel}>Set up</h3>
+            <SpecTable rows={SETUP} />
           </div>
         </div>
 
         <h3 className={styles.subhead}>Principles</h3>
         <ol className={styles.principles}>
           {PRINCIPLES.map((principle, i) => (
-            <li
-              key={principle}
-              className={styles.principle}
-              data-reveal=""
-              style={order(i)}
-            >
+            <li key={principle} className={styles.principle}>
               <span className={styles.principleIndex}>
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <span>{principle}</span>
+              <span className={styles.principleText}>{principle}</span>
             </li>
           ))}
         </ol>
       </Section>
 
-      <Section id="files" index={3} title="On file">
-        <ul className={styles.grid}>
-          {ON_FILE.map((item, i) => (
-            <li key={item.to} data-reveal="" style={order(i)}>
-              <Window
-                interactive
-                as={Link}
-                to={item.to}
-                title={item.to}
-                meta={`${pad(item.count)} ${item.unit}`}
-                className={cx(styles.fill)}
-              >
-                <h3 className={styles.name}>{item.name}</h3>
-                <p className={styles.tagline}>{item.note}</p>
-              </Window>
-            </li>
+      <Section id="files" title="On file">
+        <ul className={styles.rows}>
+          {ON_FILE.map((item) => (
+            <Row
+              key={item.to}
+              to={item.to}
+              code={item.to}
+              name={item.name}
+              note={item.note}
+              meta={`${pad(item.count)} ${item.unit}`}
+              end="→"
+            />
           ))}
         </ul>
       </Section>
 
-      <Section id="elsewhere" index={4} title="Elsewhere">
-        <ul className={styles.elsewhere}>
-          {ELSEWHERE.map((link, i) => (
-            <li key={link.url} data-reveal="" style={order(i)}>
-              <Window
-                interactive
-                as="a"
-                href={link.url}
-                title={link.name}
-                meta="↗"
-                className={cx(styles.fill)}
-              >
-                <span className={styles.host}>{hostOf(link.url)}</span>
-              </Window>
+      <Section id="elsewhere" title="Elsewhere">
+        <ul className={styles.cells}>
+          {ELSEWHERE.map((link) => (
+            <li key={link.url}>
+              <a href={link.url} className={styles.cellLink}>
+                <span className={styles.cellName}>{link.name}</span>
+                <span className={styles.host}>{hostOf(link.url)} ↗</span>
+              </a>
             </li>
           ))}
         </ul>

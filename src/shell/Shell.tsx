@@ -1,24 +1,12 @@
-import { cx } from "../utils/cx.ts";
-import { Mark, StudioFooter } from "../components/index.ts";
-import { type ReactNode, useEffect, useRef, useState } from "react";
-import { Link, NavLink, useLocation } from "react-router";
+import { StudioFooter } from "../components/index.ts";
+import { type ReactNode, useEffect, useRef } from "react";
+import { Link, useLocation } from "react-router";
 
 import { useDocumentTitle } from "../hooks/useDocumentTitle.ts";
 import styles from "./Shell.module.css";
 
 /** KS-000. The studio's own part number, and the only place it is written. */
 export const STUDIO_PART_NUMBER = "KS-000";
-
-/**
- * The site is one page now, so the nav is a set of jumps into it. Written as
- * /#id rather than #id so they work from a post or a spec page too: the
- * router lands on the index and useRouteReset scrolls to the section.
- */
-const NAV = [
-  { id: "parts", label: "Parts" },
-  { id: "operator", label: "Operator" },
-  { id: "elsewhere", label: "Elsewhere" },
-];
 
 /**
  * On navigation, put the viewport and the keyboard where the reader asked to
@@ -60,54 +48,6 @@ function useRouteReset(pathname: string, hash: string, key: string) {
   }, [pathname, hash, key]);
 }
 
-/**
- * Which section of the index is under the reading line, for the nav. The
- * line sits about a third of the way down the viewport, so a section counts
- * as current once its heading has passed it, not when its first pixel shows.
- */
-function useCurrentSection(enabled: boolean): string | null {
-  const [current, setCurrent] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (!enabled) {
-      return;
-    }
-
-    const sections = NAV.map((item) => document.getElementById(item.id)).filter(
-      (section): section is HTMLElement => section !== null,
-    );
-    const inView = new Set<string>();
-
-    const watcher = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            inView.add(entry.target.id);
-          } else {
-            inView.delete(entry.target.id);
-          }
-        }
-        // Last in document order wins: a short section ending above the line
-        // hands over to the one starting below it.
-        const last = NAV.filter((item) => inView.has(item.id)).at(-1);
-        setCurrent(last?.id ?? null);
-      },
-      { rootMargin: "-30% 0px -60% 0px" },
-    );
-
-    sections.forEach((section) => {
-      watcher.observe(section);
-    });
-
-    return () => {
-      watcher.disconnect();
-    };
-  }, [enabled]);
-
-  // Off the index there are no sections, whatever was last current there.
-  return enabled ? current : null;
-}
-
 /** Shown while a route chunk downloads. */
 export function Pending() {
   return (
@@ -135,16 +75,19 @@ export function SectionRule({ label, as: Heading = "h2" }: SectionRuleProps) {
 }
 
 export interface PageHeadProps {
+  /** A small link above the heading, back to where this page hangs from. */
+  back?: { to: string; label: string };
   /** Mono label above the heading, e.g. a part number or section name. */
   eyebrow?: ReactNode;
   title: string;
-  lede?: string;
+  lede?: ReactNode;
   description?: string;
   children?: ReactNode;
 }
 
 /** Heading block. Also sets the document title from the page heading. */
 export function PageHead({
+  back,
   eyebrow,
   title,
   lede,
@@ -155,6 +98,11 @@ export function PageHead({
 
   return (
     <div className={styles.head}>
+      {back === undefined ? null : (
+        <Link to={back.to} className={styles.back}>
+          ← {back.label}
+        </Link>
+      )}
       {eyebrow === undefined ? null : (
         <div className={styles.eyebrow}>{eyebrow}</div>
       )}
@@ -171,7 +119,6 @@ export function PageHead({
 export function Shell({ children }: { children: ReactNode }) {
   const { pathname, hash, key } = useLocation();
   useRouteReset(pathname, hash, key);
-  const current = useCurrentSection(pathname === "/");
 
   return (
     <div className={styles.shell}>
@@ -179,28 +126,6 @@ export function Shell({ children }: { children: ReactNode }) {
         Skip to content
       </a>
 
-
-      <header className={styles.header}>
-        <NavLink to="/" className={cx(styles.lockup)}>
-          <Mark size={22} />
-          <span className={styles.wordmark}>Knurled Studio</span>
-        </NavLink>
-        <nav className={styles.nav} aria-label="Primary">
-          {NAV.map((item) => (
-            <Link
-              key={item.id}
-              to={`/#${item.id}`}
-              aria-current={current === item.id ? "location" : undefined}
-              className={cx(
-                styles.navLink,
-                current === item.id && styles.navLinkActive,
-              )}
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-      </header>
 
       <main id="main" className={styles.main} tabIndex={-1}>
         {children}

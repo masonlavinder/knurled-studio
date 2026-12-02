@@ -45,7 +45,7 @@ function readPalette(): Palette {
     muted: token("--stock-400"),
     accent: token("--lavinder-600"),
     accentSoft: token("--lavinder-400"),
-    display: token("--font-mono"),
+    display: token("--font-sans"),
   };
 }
 

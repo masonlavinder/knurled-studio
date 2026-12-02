@@ -1,182 +1,87 @@
 @layer components {
+  /* One centred column, read top to bottom. The landing view is a single
+     block — name, a sentence, the lathe — and the sections under it are set
+     apart by space. The only rules are the ones a table needs between its
+     rows. Nothing here animates. */
   .page {
     display: flex;
     flex-direction: column;
   }
 
-  /* ---- reveal ------------------------------------------------------ */
-  /* Anything carrying data-reveal slides in from the left the first time it
-     scrolls into view; useReveal sets data-shown. Staggered by --i, one
-     detent apart. Hard left, like everything else: things arrive from the
-     margin they are pinned to. */
-  .page [data-reveal] {
-    transition:
-      opacity var(--dur-reveal) var(--ease-out),
-      translate var(--dur-reveal) var(--ease-out);
-    transition-delay: calc(var(--i, 0) * var(--dur-fast));
-  }
-
-  .page [data-reveal]:not([data-shown]) {
-    opacity: 0;
-    translate: calc(var(--space-6) * -1) 0;
-  }
-
   /* ---- hero ------------------------------------------------------ */
 
   .hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-    gap: var(--space-12);
-    align-items: center;
-    padding-bottom: var(--space-20);
-  }
-
-  .heroText {
     composes: stack from '../../styles/patterns.css';
 
-    gap: var(--space-5);
+    container-type: inline-size;
+    gap: var(--space-4);
+    padding-top: var(--space-12);
   }
 
-  .eyebrow {
-    composes: monoLabel from '../../styles/patterns.css';
-
-    color: var(--text-accent);
-  }
-
+  /* One line where there is room, two where there is not. On a phone it
+     is sized off the hero's own width so the longer word still fits:
+     "KNURLED" sets about 4.8em wide at this weight and tracking. */
   .heroTitle {
     display: flex;
-    flex-direction: column;
-    font-size: var(--text-4xl);
-    line-height: 0.85;
+    flex-wrap: wrap;
+    gap: 0 0.22em;
+    padding-bottom: var(--space-2);
+    font-size: min(calc(100cqi / 4.95), var(--text-3xl));
+    line-height: 0.9;
   }
 
-  .heroLine {
-    display: block;
-    white-space: nowrap;
-  }
-
-  /* Each letter drops a fraction and lands, one beat after the last, like a
-     number stamp going down a part. */
-  .letter {
-    display: inline-block;
-    animation: stamp var(--dur-slow) var(--ease-detent) both;
-    animation-delay: calc(var(--i, 0) * var(--dur-fast) * 0.6);
-  }
-
-  @keyframes stamp {
-    from {
-      opacity: 0;
-      translate: 0 -0.18em;
-    }
-  }
-
-  /* The second line takes the house finish: the studio, cut in. */
-  .heroLine + .heroLine {
+  /* The second word takes the house finish. */
+  .heroTitle > span + span {
     color: var(--text-accent);
   }
 
   .lede {
     composes: prose from '../../styles/patterns.css';
 
-    font-size: var(--text-lg);
+    font-size: var(--text-d1);
+    font-weight: var(--weight-strong);
     line-height: var(--leading-snug);
   }
 
   .description {
     composes: prose from '../../styles/patterns.css';
     composes: dim from '../../styles/patterns.css';
-
-    font-size: var(--text-sm);
   }
 
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3);
-    padding-top: var(--space-2);
+  .byline {
+    font-weight: var(--weight-strong);
+    color: var(--text-accent);
   }
 
-  /* Stamped blocks, the same as the nav's active tab: square, ink-edged,
-     and they flood on hover rather than tinting. */
-  .action {
-    composes: monoLabel from '../../styles/patterns.css';
-    composes: fade from '../../styles/patterns.css';
-
-    padding: var(--space-2) var(--space-4);
-    border: var(--edge-weight) solid var(--edge-strong);
-    font-size: var(--text-sm);
-    font-weight: 700;
-    color: var(--text-primary);
-    text-decoration: none;
-  }
-
-  .action:hover {
-    background: var(--edge-strong);
-    color: var(--paper);
-  }
-
-  .actionPrimary {
-    border-color: var(--surface-accent);
-    background: var(--surface-accent);
-    color: var(--text-on-accent);
-  }
-
-  .actionPrimary:hover {
-    border-color: var(--edge-strong);
-  }
-
-  .heroWindow {
+  /* The lathe sits straight on the page: no frame, no title bar. */
+  .heroLathe {
     min-width: 0;
-  }
-
-  .live {
-    display: inline-flex;
-    gap: var(--space-1);
-    align-items: center;
-  }
-
-  .lamp {
-    color: var(--lavinder-400);
-    animation: blink var(--dur-blink) steps(1) infinite;
-  }
-
-  @keyframes blink {
-    50% { opacity: 0; }
+    padding-top: var(--space-10);
   }
 
   /* ---- sections --------------------------------------------------- */
 
   .section {
     padding-top: var(--space-20);
-    scroll-margin-top: var(--space-6);
+    scroll-margin-top: 0;
   }
 
   .section:focus {
     outline: none;
   }
 
-  /* Number, title, note, on one baseline. The number is the house finish;
-     the note is a count, right-aligned in mono. */
+  /* Title and note on one baseline: the title heavy, the note small. */
   .sectionHead {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-2) var(--space-5);
     align-items: baseline;
-    padding-bottom: var(--space-4);
-    margin-bottom: var(--space-8);
-    border-bottom: var(--hairline-strong);
-  }
-
-  .sectionIndex {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: var(--text-2xl);
-    line-height: var(--leading-display);
-    color: var(--text-accent);
+    padding-bottom: var(--space-6);
   }
 
   .sectionTitle {
     flex: 1;
+    font-size: var(--text-xl);
   }
 
   .sectionNote {
@@ -184,88 +89,114 @@
     composes: tabular from '../../styles/patterns.css';
   }
 
-  /* ---- windows ---------------------------------------------------- */
+  /* ---- rows -------------------------------------------------------- */
+  /* A table of links. Each row carries the rule above it and the list
+     closes the bottom, so neighbours share one line.
 
-  /* min(300px, 100%) rather than a bare 300px: on a narrow phone the track
-     minimum is wider than the gutters leave, and a bare minimum cannot
-     shrink, so the grid pushes past the viewport. */
-  .grid {
+     The list owns the columns and every row is a subgrid of it, so the
+     label columns size to their longest entry and never wrap, and every
+     row comes out the same height: name on the first line, note on the
+     second. The note runs under the name and the detail column both, so a
+     long stack does not squeeze it, and it truncates before it wraps. */
+
+  .rows {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
-    gap: var(--space-5);
+    grid-template-columns: max-content minmax(0, 1fr) max-content max-content;
     list-style: none;
     padding: 0;
+    border-bottom: var(--hairline);
   }
 
-  /* min-width: 0 down the chain: a flex item's automatic minimum is its
-     min-content width, and without this a long name pushes past its track. */
-  .grid > li,
-  .elsewhere > li {
-    display: flex;
-    min-width: 0;
+  .rows > li {
+    display: contents;
   }
 
-  .fill {
-    flex: 1;
+  .row {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    grid-template-areas:
+      'code name meta end'
+      '.    note note .';
+    gap: var(--space-1) var(--space-8);
+    align-items: baseline;
+    padding-block: var(--space-5);
+    border-top: var(--hairline);
+    color: var(--text-primary);
+    text-decoration: none;
   }
 
-  .name {
+  /* Hover moves the name to the house finish. The page is quiet enough
+     that a row does not need to flood to be seen. */
+  .row:hover .rowName,
+  .cellLink:hover .cellName {
+    color: var(--text-accent);
+  }
+
+  .rowCode {
+    composes: partNumber from '../../styles/patterns.css';
+
+    grid-area: code;
+  }
+
+  .rowName {
     composes: underlined from '../../styles/patterns.css';
 
-    font-family: var(--font-display);
+    grid-area: name;
+    justify-self: start;
     font-size: var(--text-d1);
-    font-weight: 700;
-    letter-spacing: var(--track-display);
+    font-weight: var(--weight-display);
     line-height: var(--leading-tight);
   }
 
-  .tagline {
+  .rowNote {
+    grid-area: note;
+    overflow: hidden;
     font-size: var(--text-sm);
     line-height: var(--leading-snug);
+    text-overflow: ellipsis;
+    white-space: nowrap;
     color: var(--text-muted);
   }
 
-  .meta {
-    composes: spread from '../../styles/patterns.css';
+  .rowMeta {
     composes: monoLabel from '../../styles/patterns.css';
 
-    align-items: center;
-    margin-top: auto;
-    padding-top: var(--space-2);
+    grid-area: meta;
+    white-space: nowrap;
+  }
+
+  .rowEnd {
+    composes: monoLabel from '../../styles/patterns.css';
+
+    grid-area: end;
+    justify-self: end;
+    color: var(--text-primary);
   }
 
   /* Shelved work stays on the page. It just stops asking for attention. */
-  .shelved .name,
-  .shelved .tagline {
+  .shelved .rowName {
     color: var(--text-muted);
-  }
-
-  .shelved .name {
     text-decoration: line-through;
-    text-decoration-color: var(--stock-600);
   }
 
   /* ---- operator ---------------------------------------------------- */
 
   .operator {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: var(--space-12);
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: var(--space-10) var(--space-16);
     align-items: start;
   }
 
   .bio {
-    composes: prose from '../../styles/patterns.css';
     composes: stack from '../../styles/patterns.css';
 
     gap: var(--space-4);
   }
 
   .operatorName {
-    font-family: var(--font-display);
-    font-size: var(--text-2xl);
-    font-weight: 700;
-    letter-spacing: var(--track-display);
+    font-size: var(--text-lg);
   }
 
   .operatorRole {
@@ -274,96 +205,112 @@
     color: var(--text-accent);
   }
 
+  .cellLabel,
   .subhead {
     composes: monoLabel from '../../styles/patterns.css';
 
-    padding-top: var(--space-16);
-    padding-bottom: var(--space-4);
-    font-size: var(--text-sm);
-    font-weight: 700;
+    font-weight: var(--weight-strong);
+    letter-spacing: var(--track-label);
     color: var(--text-accent);
+  }
+
+  .cellLabel {
+    padding-bottom: var(--space-3);
+  }
+
+  .subhead {
+    padding-block: var(--space-16) var(--space-4);
   }
 
   .principles {
     list-style: none;
     padding: 0;
+    border-bottom: var(--hairline);
   }
 
   .principle {
-    composes: hairline from '../../styles/patterns.css';
-
     display: grid;
-    grid-template-columns: 4.5rem 1fr;
+    grid-template-columns: 3rem minmax(0, 1fr);
     gap: var(--space-4);
     align-items: baseline;
-    max-width: var(--measure-wide);
-    padding-block: var(--space-5);
-    font-size: var(--text-base);
-    line-height: var(--leading-snug);
-  }
-
-  .principle:first-child {
-    border-top: 0;
+    padding-block: var(--space-4);
+    border-top: var(--hairline);
   }
 
   .principleIndex {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: var(--text-2xl);
-    line-height: 1;
-    color: var(--text-accent);
+    composes: partNumber from '../../styles/patterns.css';
+  }
+
+  .principleText {
+    max-width: var(--measure);
+    line-height: var(--leading-snug);
   }
 
   /* ---- elsewhere --------------------------------------------------- */
 
-  .elsewhere {
+  .cells {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
-    gap: var(--space-5);
+    grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+    gap: var(--space-6);
     list-style: none;
-    padding: 0;
+    padding: var(--space-5) 0 0;
+    border-top: var(--hairline);
+  }
+
+  .cells > li {
+    display: flex;
+    min-width: 0;
+  }
+
+  .cellLink {
+    composes: stack from '../../styles/patterns.css';
+
+    gap: var(--space-1);
+    min-width: 0;
+    color: var(--text-primary);
+    text-decoration: none;
+  }
+
+  .cellName {
+    composes: underlined from '../../styles/patterns.css';
+
+    font-size: var(--text-d1);
+    font-weight: var(--weight-display);
+    line-height: var(--leading-tight);
+    text-transform: uppercase;
   }
 
   .host {
     composes: monoValue from '../../styles/patterns.css';
-    composes: underlined from '../../styles/patterns.css';
 
     color: var(--text-external);
   }
 
   /* ---- narrow ------------------------------------------------------ */
 
-  @media (width <= 72rem) {
-    .hero,
+  @media (width <= 52rem) {
     .operator {
       grid-template-columns: minmax(0, 1fr);
     }
 
-    .heroTitle {
-      font-size: var(--text-3xl);
-    }
-  }
-
-  @media (width <= 40rem) {
-    .heroTitle {
-      font-size: calc(var(--text-d1) * 3);
+    /* The row folds: number and status on one line, then the name, the
+       note and the detail each on their own, free to wrap. */
+    .rows {
+      grid-template-columns: minmax(0, 1fr) auto;
     }
 
-    .principle {
-      grid-template-columns: 1fr;
-      gap: var(--space-2);
-    }
-  }
-
-  /* The global block shortens durations but leaves delays, and a staggered
-     letter with fill-mode both sits invisible through its delay. */
-  @media (prefers-reduced-motion: reduce) {
-    .page [data-reveal] {
-      transition-delay: 0s;
+    .row {
+      grid-template-areas:
+        'code end'
+        'name name'
+        'note note'
+        'meta meta';
+      row-gap: var(--space-2);
     }
 
-    .letter {
-      animation: none;
+    .rowNote,
+    .rowMeta {
+      white-space: normal;
     }
   }
 }

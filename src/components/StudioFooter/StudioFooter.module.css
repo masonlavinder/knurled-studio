@@ -1,17 +1,13 @@
 @layer components {
-  /* A plain ink rule across the top, edge to edge. The knurl band used to
-     sit here; it read as decoration rather than a plate, so it came off. */
+  /* One thin rule across the column, then a single line. */
   .footer {
-    width: 100%;
-    margin-top: var(--space-16);
+    composes: column from '../../styles/patterns.css';
+
+    margin-top: var(--space-20);
     border-top: var(--hairline-strong);
   }
 
-  /* The bar carries its own gutter — the shell has none, so the rule above
-     it can run edge to edge. */
   .bar {
-    composes: gutter from '../../styles/patterns.css';
-
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -30,7 +26,6 @@
 
   .home {
     composes: monoValue from '../../styles/patterns.css';
-    composes: fade from '../../styles/patterns.css';
 
     color: var(--text-muted);
   }

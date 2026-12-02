@@ -2,12 +2,9 @@
    Self-hosted. No CDN link, no third-party request on page load.
    Latin subset only, and only the weights the type scale actually uses.
 
-   Two families. Inter is the voice: body at 400, headings at 700.
-   Inconsolata is the data face: part numbers, labels, chips, code and the
-   instruments, at 400 and 700. Every family named in tokens.css must be
-   loaded here. */
+   One family. Archivo sets the whole site: body and labels at 400, headings
+   and emphasis at 700. Code in posts falls back to
+   the system monospace, so there is no second download. */
 
-@import '@fontsource/inter/latin-400.css';
-@import '@fontsource/inter/latin-700.css';
-@import '@fontsource/inconsolata/latin-400.css';
-@import '@fontsource/inconsolata/latin-700.css';
+@import '@fontsource/archivo/latin-400.css';
+@import '@fontsource/archivo/latin-700.css';

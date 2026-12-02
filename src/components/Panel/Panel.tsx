@@ -20,10 +20,7 @@ interface PanelOwnProps<T extends ElementType> {
   as?: T;
   /** Paints the edge. */
   tone?: PanelTone;
-  /**
-   * Renders the face as a focusable element and moves the focus ring onto it.
-   * Defaults the tag to `button`.
-   */
+  /** Renders the face as a focusable element. Defaults the tag to `button`. */
   interactive?: boolean;
   className?: string;
   children?: ReactNode;
@@ -33,12 +30,9 @@ export type PanelProps<T extends ElementType = 'div'> = PanelOwnProps<T> &
   Omit<ComponentPropsWithoutRef<T>, keyof PanelOwnProps<T>>;
 
 /**
- * The chamfered surface. Corners are cut top-left and bottom-right at 45°.
- *
- * Two nested layers, because clip-path clips a border away: the shell paints
- * the edge color, the face is inset by --edge-weight and paints the surface.
- * The same clipping is why an interactive panel's focus ring is an inset
- * box-shadow on the face rather than an outline on the shell.
+ * A square, ink-edged surface. The shell carries the border and the face
+ * carries the padding; an interactive panel's face is the focusable element
+ * and inverts on hover.
  */
 export function Panel<T extends ElementType = 'div'>({
   as,

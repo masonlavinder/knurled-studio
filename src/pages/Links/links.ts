@@ -51,9 +51,21 @@ export const links: readonly LinkEntry[] = [
     categories: ['learning', 'news'],
   },
   {
+    title: 'Department of Product',
+    url: 'https://departmentofproduct.com/',
+    description: 'How leading product-led companies actually work: what they ship, how they price, how they position.',
+    categories: ['learning', 'product'],
+  },
+  {
     title: 'Vite',
     url: 'https://vite.dev/',
     description: 'My default frontend build tool with extremely-fast dev server. Scales well.',
+    categories: ['dev', 'tools'],
+  },
+  {
+    title: 'Playwright',
+    url: 'https://playwright.dev/',
+    description: 'End-to-end browser testing across Chromium, Firefox and WebKit.',
     categories: ['dev', 'tools'],
   },
   {

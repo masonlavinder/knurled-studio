@@ -9,6 +9,7 @@ export function Writing() {
   return (
     <>
       <PageHead
+        back={{ to: '/', label: 'Index' }}
         eyebrow="Long form"
         title="Writing"
         lede={`${String(posts.length)} pieces. Newest first.`}

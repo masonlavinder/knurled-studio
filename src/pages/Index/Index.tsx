@@ -39,10 +39,10 @@ const ON_FILE = [
 
 /** Working rules, in the operator's own words, tightened. */
 const PRINCIPLES = [
-  "Simple is better. You cannot put lipstick on a pig.",
-  "Start in black and white. Shapes and outlines. Never do details before you know where you are heading.",
+  "Simple is better. You can't put lipstick on a pig.",
+  "Start in black and white. Shapes and outlines. Never start with details.",
   "Never over-optimize something that shouldn't exist.",
-  "Work with your tools, not around them. Designing around a tool means it is the wrong tool or you don't understand it.",
+  "Work with tools, not around them. Designing around a tool means it is the wrong tool.",
   "Research what you adopt. You have to live with it.",
 ];
 
@@ -192,10 +192,11 @@ export function Index() {
             <p>
               Aerospace engineering at Virginia Tech, then data science by way
               of internships and a first job. That turned into a Master&rsquo;s
-              in Data Analytics Engineering from George Mason, earned at night.
+              in Data Analytics Engineering from George Mason, earned at night
+              while working full time (don't recommend).
             </p>
             <p>
-              At MPR: medical devices through nuclear reactor design, mostly
+              At MPR, medical devices through nuclear reactor design, mostly
               software and data engineering. Grew into tech lead and project
               manager, and the person the room asked about software, ML, and
               data.

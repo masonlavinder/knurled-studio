@@ -192,10 +192,11 @@ export function Index() {
             <p>
               Aerospace engineering at Virginia Tech, then data science by way
               of internships and a first job. That turned into a Master&rsquo;s
-              in Data Analytics Engineering from George Mason, earned at night.
+              in Data Analytics Engineering from George Mason, earned at night
+              while working full time (don't recommend).
             </p>
             <p>
-              At MPR: medical devices through nuclear reactor design, mostly
+              At MPR, medical devices through nuclear reactor design, mostly
               software and data engineering. Grew into tech lead and project
               manager, and the person the room asked about software, ML, and
               data.

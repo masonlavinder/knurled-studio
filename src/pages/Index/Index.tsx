@@ -8,6 +8,7 @@ import { LINK_COUNT, POST_COUNT } from "../../utils/counts.ts";
 import { useDocumentTitle } from "../../hooks/useDocumentTitle.ts";
 import styles from "./Index.module.css";
 import { Lathe } from "./components/Lathe.tsx";
+import { Window } from "./components/Window.tsx";
 
 /**
  * Newest first. Part numbers are assigned in the order a project is first cut,

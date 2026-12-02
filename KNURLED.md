@@ -109,18 +109,11 @@ import './styles/fonts.css';
 - `global.css` — layer declaration, reset, base elements, type scale, focus,
   reduced motion.
 - `tokens.css` — custom properties only.
-- `fonts.css` — two self-hosted families, nothing from a CDN.
-  - **Inconsolata** (latin subset, 400/700) is the voice: body, labels, data.
-    `--font-mono` names it and `--font-sans` is an alias of it. The scale used
-    to name Geist and Geist Mono, neither of which was ever loaded, so the
-    site rendered in the OS default sans. Every family named must be loaded.
-  - **Departure Mono** (`--font-display`) is the display face: h1, h2, window
-    titles, the instruments. Nothing longer than a line. It is not on npm, so
-    the woff2 and its OFL licence are vendored in `src/styles/fonts/`
-    from the v1.500 release. It is drawn on an 11px grid, so display sizes
-    are multiples of 11 (`--text-d1` 22, `--text-2xl` 44, `--text-3xl` 88,
-    `--text-4xl` 132). Regular weight only; headings in it are set at 400
-    with `font-synthesis: none`, because a faked bold smears the pixels.
+- `fonts.css` — one self-hosted family, nothing from a CDN.
+  - **Archivo** (latin subset, 400/700) sets everything: body, headings,
+    labels, part numbers. `--font-sans` names it and `--font-display` is an
+    alias of it. `--font-mono` is the system monospace, used only for code
+    in posts.
 - `patterns.css` — reusable fragments, reached **only** via `composes`. Never
   imported globally, never written into JSX.
 
@@ -144,20 +137,17 @@ CSS Module lookups are typed `string | undefined`, so join class names with
 
 Hard rules, enforced by `stylelint.config.js` as errors:
 
-- Chamfers, not rounded corners. `border-radius` is banned outright.
+- Square corners. `border-radius` is banned outright. The only chamfer left
+  is the mark's.
 - No faked light: no gradients, shadows, glows, bevels, or noise. Depth comes
   from ink rules and flat surface steps. `repeating-linear-gradient` is
-  permitted — the knurl needs it. The one legal `box-shadow` is the chamfer
-  focus ring, `inset 0 0 0 3px var(--lavinder-600)`, because `clip-path` clips
-  an outline away. That also rules out a hard offset shadow: `clip-path` clips
-  those too, so a chamfered panel cannot cast one without a third layer.
+  permitted — the knurl needs it. `box-shadow` is not used anywhere.
 - Color comes from a custom property. Raw hex outside `tokens.css` is an error.
 - Two hues, and they mean different things. Lavinder is the house finish and
   marks the studio's own things — part numbers, active status, internal links.
   Verdigris is `--text-external` and marks anything that leaves the studio: the
   hostname on a tool's launch panel, on a link card, on an "Elsewhere" row. A
   reader should be able to tell from color alone whether a click stays home.
-- Durations reference `--dur-*`.
 - One grain direction: 45°, everywhere, never rotated.
 - One theme, and it is light. No `prefers-color-scheme` handling, no toggle.
 
@@ -166,40 +156,36 @@ Direction, not lintable but not optional either:
 - **Paper, not screen.** `--paper` is a warm newsprint, and everything is read
   on it. Contrast ratios are annotated against it in `tokens.css`; a token that
   fails AA at its intended size says so on its own line.
-- **Weight, not tint, separates a rule from a strong one.** `--edge-weight` is
-  2px and `--hairline-strong` is 3px, both in ink. The chamfer face insets by
-  `--edge-weight`, so the edge and the cut cannot drift apart.
-- **Hard left, full bleed.** There is no page container and nothing is centred.
-  `--gutter` sits on each band — header, main, the footer bar — rather than on
-  the shell, so anything composing `.bleed` runs to both edges of the viewport
-  while text stays on one left margin. Blocks that read badly when stretched
-  take a measure: `--measure` (68ch) for prose, `--measure-wide` (96ch) for a
-  slab of tabular data.
+- **One thin rule.** `--edge-weight` is 1px in ink and every rule, border and
+  underline uses it. Bands are set apart by space, not by a heavier line.
+- **One centred column.** Header, main and footer all compose `.column`:
+  `--page` (60rem) wide, centred, never closer than `--gutter` to the viewport
+  edge. Text is left-aligned inside it. Prose still takes `--measure` (68ch).
 - **The grain lives in the mark only.** The triangle banner (`<Knurl>`) is
   still exported from `src/components` but no longer placed anywhere: it sat on the
   footer plate, read as decoration, and came off. The footer is separated by a
   plain `--hairline-strong` rule. Repeating the grain at every section had
-  already turned it into a line across the page every few hundred pixels. Section headings are a label and nothing else —
-  no band, no rule, no horizontal lines across.
+  already turned it into a line across the page every few hundred pixels.
+- **Space, not rules, separates sections.** The landing view is one block:
+  the name, a sentence, the lathe. Sections under it are set apart by
+  whitespace and a title. The only rules are the thin ones a table needs
+  between its rows: parts, "On file" and the principles.
 - **Accent is a surface too, sparingly.** `--surface-accent` is the same
   full-strength purple as `--text-accent`, because it clears 7:1 both as text
   on paper and as a ground under `--text-on-accent`. It is reserved for small
-  stamped blocks — the current nav item, an ACTIVE chip — not for bands.
-  `--surface-tint` is the soft fill used for hover, chosen so that everything
-  inside a panel stays legible without restyling itself.
-- **Headings are stamped.** Uppercase, `--leading-display`, and large. h1 and
-  h2 are in the display face at 400; h3 and h4 stay Inconsolata 700.
-  `--text-3xl` is the page h1 and `--text-4xl` is the hero, used once.
-- **Windows sit off the page.** `<Window>` is a chamfered panel with an ink
-  title bar, on a solid ink plate offset by `--lift`. The plate is a layer, not
-  a shadow, so it passes the no-faked-light rule. Interactive windows lift to
-  `--lift-hover` on hover and focus and seat on the plate when pressed. `Panel`
-  remains for flat surfaces on the inner pages.
-- **Motion is mechanical and happens once.** Scroll reveals slide in from the
-  left, staggered by `--dur-fast`, the first time something enters view. The
-  boot screen shows once per session, only on a cold landing on `/`. The lathe
-  stops drawing off screen. With reduced motion turned on there is no boot,
-  no stamp, no reveal, and the lathe draws one still frame.
+  stamped blocks — the primary button, an ACTIVE chip — not for bands.
+  There is no tint. On the index, hovering a row turns its name to the
+  accent; panels on the inner pages invert to ink.
+- **Type carries it, at two ends of the scale.** Headings are uppercase and
+  tight. All four levels are Archivo 700; size sets them apart. The hero is the
+  page h1 size (`--text-3xl`) and section titles are h2 size. Labels are
+  small, uppercase and tracked.
+- **Nothing is framed.** `<Panel>` is a square ink-edged box, used on the
+  inner pages. There is no window chrome, no plate, no lift.
+- **Nothing transitions.** No reveals, no stamp, no eased hovers; state
+  changes are instant and there are no `--dur-*` tokens. The lathe is the one
+  flourish: it sits unframed in the hero, stops drawing off screen, and
+  draws one still frame with reduced motion turned on.
 
 ---
 
@@ -219,9 +205,10 @@ spec page with no other file touched.
 | `/links` | `src/links/links.ts`, grouped by first category. Reached from the index. |
 | `/about` | Redirects to `/#operator`. The client route is a `<Navigate>`; the build writes a static meta-refresh page with a canonical pointing at `/`, kept out of the sitemap. |
 
-The nav is three jumps into the index: **Parts**, **Operator**, **Elsewhere**,
-written as `/#id` so they work from any page. The current section is tracked
-as you scroll and gets the stamped block. Writing and Links sit in the "On
+There is no nav and no header. Every page that is not the index opens with
+a small back link above its heading: "← Index" on Writing, Links and the
+tool pages, "← Writing" on a post. Writing
+and Links sit in the "On
 file" section — they are not parts, so they are not in the parts grid.
 Their counts come from the data: the post count reads a **non-eager**
 `import.meta.glob`, which resolves to a map of paths and never loads a post.
@@ -247,8 +234,8 @@ of its size and coarsens the tooth to half the glyph, because a 13px chamfer on
 a 20px glyph reads as no chamfer and the strip's 8px tile reads as muddy
 scallops rather than teeth.
 
-It sits in the header lockup beside the wordmark and at the head of the footer
-identity row. Decorative in both, since the wordmark carries the name. The mark
+It is no longer placed on a page, and the favicon is no longer drawn from it:
+`<Mark>` is still exported but unused. The mark
 sets its own pitch and line width, so it does not move when the strip tokens do.
 
 The banner is not placed on any page. The mark is the only place the grain
@@ -275,14 +262,11 @@ only the bottom half of one tile, which reads as a solid bar with a toothed
 edge rather than teeth meshing. Two rows is the minimum that reads as a
 texture.
 
-`public/favicon.svg` redraws the same geometry in SVG, because an
-icon cannot read the token layer — the two hex values there are `--paper`
-and `--lavinder-600`, and they have to be kept in step by hand. So do the
-`color-scheme` and `theme-color` meta tags in `index.html`, the
-palette inlined in `scripts/og-card.html`, and the `INKS` array in
-`src/components/ColorBar/inks.ts` — the footer press strip renders one patch
-per entry, so a token added or retired without touching that array shows up as
-a blank swatch.
+`public/favicon.svg` is a solid square in the house purple. An icon cannot
+read the token layer, so its one hex value is `--lavinder-600` inlined, and
+it has to be kept in step by hand. So do the
+`color-scheme` and `theme-color` meta tags in `index.html` and the
+palette inlined in `scripts/og-card.html`.
 
 **An XML comment cannot contain a double hyphen.** Writing `--stock-950` inside
 one makes the file malformed; browsers serve it 200 and then refuse to render
@@ -401,7 +385,8 @@ Exact pins, no ranges. Update deliberately, one at a time.
 | Vite | 8.2.1 | + @vitejs/plugin-react 6.0.5 |
 | @types/react | 19.2.18 | + @types/react-dom 19.2.4 |
 | typescript-plugin-css-modules | 5.2.0 | editor-only, see below |
-| @fontsource/inconsolata | 5.3.0 | self-hosted |
+| @fontsource/archivo | 5.3.0 | self-hosted |
+| @fontsource/inconsolata | 5.3.0 | og-card script only |
 
 Exact versions live in `package.json`. This table mirrors it.
 

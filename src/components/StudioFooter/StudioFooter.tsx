@@ -1,9 +1,6 @@
 import { byPartNumber } from '../../catalog/index.ts';
 
-import { ColorBar } from '../ColorBar/ColorBar.tsx';
-import { Mark } from '../Mark/Mark.tsx';
 import { PartNumber } from '../PartNumber/PartNumber.tsx';
-import { StatusChip } from '../StatusChip/StatusChip.tsx';
 import { cx } from '../../utils/cx.ts';
 import styles from './StudioFooter.module.css';
 
@@ -17,8 +14,8 @@ export interface StudioFooterProps {
 }
 
 /**
- * The plate every app carries. One subdomain per tool, one footer across all
- * of them — this is what makes them read as one studio.
+ * The line every app carries: its part number and name, and the way home.
+ * One subdomain per tool, one footer across all of them.
  *
  * Throws on an unknown part number. Part numbers come from the catalog and
  * nowhere else, so a miss is an authoring error, and every page mounts this.
@@ -36,13 +33,9 @@ export function StudioFooter({ partNumber, className }: StudioFooterProps) {
     <footer className={cx(styles.footer, className)}>
       <div className={styles.bar}>
         <div className={styles.identity}>
-          <Mark size={16} />
           <PartNumber id={entry.partNumber} />
           <span className={styles.name}>{entry.name}</span>
-          <StatusChip status={entry.status} />
         </div>
-
-        <ColorBar />
 
         <a className={styles.home} href={STUDIO_HOME}>
           knurled.studio

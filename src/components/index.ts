@@ -1,6 +1,4 @@
 /** Studio primitives. Global stylesheets and patterns.css live in src/styles/. */
-export { ColorBar, type ColorBarProps } from './ColorBar/ColorBar.tsx';
-export { INKS, type Ink } from './ColorBar/inks.ts';
 export { Knurl, type KnurlProps } from './Knurl/Knurl.tsx';
 export { Mark, type MarkProps } from './Mark/Mark.tsx';
 export { Panel, type PanelProps, type PanelTone } from './Panel/Panel.tsx';

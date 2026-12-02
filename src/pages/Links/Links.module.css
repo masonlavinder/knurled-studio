@@ -1,4 +1,9 @@
 @layer components {
+  .count {
+    font-weight: var(--weight-strong);
+    color: var(--text-accent);
+  }
+
   .group {
     padding-top: var(--space-10);
   }

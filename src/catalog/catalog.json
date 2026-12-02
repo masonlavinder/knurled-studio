@@ -85,5 +85,27 @@
       "Raspberry Pi"
     ],
     "sourcePublic": true
+  },
+  {
+    "partNumber": "KS-005",
+    "slug": "everypace",
+    "name": "everypace",
+    "tagline": "Turns a race into money for a cause, pledge by pledge.",
+    "description": [
+      "A not-for-profit site where amateur athletes raise money for a charity through performance pledges: two dollars for every mile, fifty if she finishes. Supporters pledge in under a minute with no account, and once the result is posted each one sees the math and a link to the charity's own donation page.",
+      "No money passes through it. Gifts land with the charity directly, so there is no fee, no cut and nothing for the charity to set up.",
+      "TypeScript on both sides: a React front end and a back end on Cloudflare, with Drizzle as the ORM over D1, Cloudflare's serverless database. Still in progress."
+    ],
+    "status": "PROTOTYPE",
+    "url": "https://everypace.org",
+    "firstCut": "2026",
+    "stack": [
+      "React",
+      "TypeScript",
+      "Cloudflare",
+      "Drizzle",
+      "D1"
+    ],
+    "sourcePublic": false
   }
 ]

@@ -13,9 +13,15 @@ export function Links() {
   return (
     <>
       <PageHead
+        back={{ to: "/", label: "Index" }}
         eyebrow="Reference"
         title="Links"
-        lede={`${String(links.length)} tools and articles worth keeping.`}
+        lede={
+          <>
+            <span className={styles.count}>{links.length}</span> tools and
+            articles worth keeping.
+          </>
+        }
       />
 
       {linkGroups.map((group) => (

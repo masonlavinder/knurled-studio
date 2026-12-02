@@ -80,14 +80,9 @@
     text-wrap: balance;
   }
 
-  /* The display face takes the two top levels. It has one weight, and a
-     synthesised bold smears the pixels, so these step back down to 400; its
-     grid already spaces the letters, so the display tracking comes off. */
   h1, h2 {
     font-family: var(--font-display);
-    font-weight: 400;
-    font-synthesis: none;
-    letter-spacing: 0;
+    font-weight: var(--weight-display);
   }
 
   h1 { font-size: var(--text-3xl); }
@@ -107,7 +102,6 @@
     color: var(--text-accent);
     text-decoration-thickness: 1px;
     text-underline-offset: 0.22em;
-    transition: color var(--dur-detent) var(--ease-out);
   }
 
   a:hover { color: var(--text-primary); }
@@ -120,9 +114,7 @@
 
   small { font-size: var(--text-sm); color: var(--text-muted); }
 
-  /* Focus is never removed. clip-path clips outline, so chamfered
-     surfaces re-implement this as an inset ring — see .focusInset.
-     lavinder-400 is only 2.91:1 on paper and misses the 3:1 non-text
+  /* Focus is never removed. lavinder-400 is only 2.91:1 on paper and misses the 3:1 non-text
      minimum, so the ring takes the full-strength accent. */
   :focus-visible {
     outline: 3px solid var(--lavinder-600);

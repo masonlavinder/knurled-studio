@@ -32,7 +32,7 @@ interface Palette {
 }
 
 /**
- * Colours and the display face come from the token layer, read once. Raw hex
+ * Colours and the label face come from the token layer, read once. Raw hex
  * here would be a second source for colours tokens.css already owns.
  */
 function readPalette(): Palette {
@@ -45,7 +45,7 @@ function readPalette(): Palette {
     muted: token("--stock-400"),
     accent: token("--lavinder-600"),
     accentSoft: token("--lavinder-400"),
-    display: token("--font-display"),
+    display: token("--font-sans"),
   };
 }
 

@@ -16,7 +16,7 @@
     composes: hairline from '../../../styles/patterns.css';
 
     padding-top: var(--space-3);
-    font-family: var(--font-display);
+    font-family: var(--font-mono);
     font-size: var(--text-xs);
     letter-spacing: 0.04em;
     white-space: pre;

@@ -4,8 +4,6 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router";
 
 import { useDocumentTitle } from "../hooks/useDocumentTitle.ts";
-import { Boot } from "./Boot.tsx";
-import { Readout } from "./Readout.tsx";
 import styles from "./Shell.module.css";
 
 /** KS-000. The studio's own part number, and the only place it is written. */
@@ -181,8 +179,6 @@ export function Shell({ children }: { children: ReactNode }) {
         Skip to content
       </a>
 
-      <Boot />
-      <Readout />
 
       <header className={styles.header}>
         <NavLink to="/" className={cx(styles.lockup)}>

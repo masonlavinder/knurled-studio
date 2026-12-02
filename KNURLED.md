@@ -108,18 +108,12 @@ import './styles/fonts.css';
 - `global.css` — layer declaration, reset, base elements, type scale, focus,
   reduced motion.
 - `tokens.css` — custom properties only.
-- `fonts.css` — two self-hosted families, nothing from a CDN.
-  - **Inconsolata** (latin subset, 400/700) is the voice: body, labels, data.
-    `--font-mono` names it and `--font-sans` is an alias of it. The scale used
-    to name Geist and Geist Mono, neither of which was ever loaded, so the
-    site rendered in the OS default sans. Every family named must be loaded.
-  - **Departure Mono** (`--font-display`) is the display face: h1, h2, window
-    titles, the instruments. Nothing longer than a line. It is not on npm, so
-    the woff2 and its OFL licence are vendored in `src/styles/fonts/`
-    from the v1.500 release. It is drawn on an 11px grid, so display sizes
-    are multiples of 11 (`--text-d1` 22, `--text-2xl` 44, `--text-3xl` 88,
-    `--text-4xl` 132). Regular weight only; headings in it are set at 400
-    with `font-synthesis: none`, because a faked bold smears the pixels.
+- `fonts.css` — two self-hosted families, nothing from a CDN. Every family
+  named must be loaded.
+  - **Inter** (latin subset, 400/700) is the voice: body and headings.
+    `--font-sans` names it and `--font-display` is an alias of it.
+  - **Inconsolata** (latin subset, 400/700, `--font-mono`) is the data face:
+    part numbers, labels, chips, code, window titles and the instruments.
 - `patterns.css` — reusable fragments, reached **only** via `composes`. Never
   imported globally, never written into JSX.
 
@@ -186,8 +180,8 @@ Direction, not lintable but not optional either:
   stamped blocks — the current nav item, an ACTIVE chip — not for bands.
   `--surface-tint` is the soft fill used for hover, chosen so that everything
   inside a panel stays legible without restyling itself.
-- **Headings are stamped.** Uppercase, `--leading-display`, and large. h1 and
-  h2 are in the display face at 400; h3 and h4 stay Inconsolata 700.
+- **Headings are stamped.** Uppercase, `--leading-display`, and large. All
+  four levels are Inter 700.
   `--text-3xl` is the page h1 and `--text-4xl` is the hero, used once.
 - **Windows sit off the page.** `<Window>` is a chamfered panel with an ink
   title bar, on a solid ink plate offset by `--lift`. The plate is a layer, not
@@ -195,10 +189,8 @@ Direction, not lintable but not optional either:
   `--lift-hover` on hover and focus and seat on the plate when pressed. `Panel`
   remains for flat surfaces on the inner pages.
 - **Motion is mechanical and happens once.** Scroll reveals slide in from the
-  left, staggered by `--dur-fast`, the first time something enters view. The
-  boot screen shows once per session, only on a cold landing on `/`. The lathe
-  stops drawing off screen. With reduced motion turned on there is no boot,
-  no stamp, no reveal, and the lathe draws one still frame.
+  left, staggered by `--dur-fast`, the first time something enters view. The lathe
+  stops drawing off screen. With reduced motion turned on there is no stamp, no reveal, and the lathe draws one still frame.
 
 ---
 
@@ -400,6 +392,7 @@ Exact pins, no ranges. Update deliberately, one at a time.
 | Vite | 8.2.1 | + @vitejs/plugin-react 6.0.5 |
 | @types/react | 19.2.18 | + @types/react-dom 19.2.4 |
 | typescript-plugin-css-modules | 5.2.0 | editor-only, see below |
+| @fontsource/inter | 5.3.0 | self-hosted |
 | @fontsource/inconsolata | 5.3.0 | self-hosted |
 
 Exact versions live in `package.json`. This table mirrors it.

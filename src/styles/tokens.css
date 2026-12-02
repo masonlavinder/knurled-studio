@@ -48,23 +48,22 @@
     --text-on-accent: var(--paper);
 
     /* ---- type ------------------------------------------------------ */
-    /* Two families, two jobs. Inconsolata is the voice: body, labels, data.
-       Departure Mono is the display face — h1, h2, window titles, the
-       instruments — and nothing longer than a line. --font-sans stays an
-       alias of the mono so its call sites cannot drift to a third face. */
+    /* Two families, two jobs. Inter is the voice: body and headings.
+       Inconsolata is the data face: part numbers, labels, chips, code and
+       the instruments, where columns have to line up. --font-display is an
+       alias of the sans so headings cannot drift to a third face. */
+    --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
     --font-mono: 'Inconsolata', ui-monospace, 'SF Mono', monospace;
-    --font-sans: var(--font-mono);
-    --font-display: 'Departure Mono', var(--font-mono);
+    --font-display: var(--font-sans);
 
     --text-2xs:  12px;   /* status chips */
     --text-xs:   14px;   /* part numbers, mono labels */
     --text-sm:   16px;
-    --text-base: 18px;   /* body — mono needs a step up to hold a line */
+    --text-base: 18px;   /* body */
     --text-lg:   25px;
     --text-xl:   38px;
 
-    /* Display sizes sit on Departure Mono's 11px grid; anywhere else its
-       pixels land between device pixels and blur. */
+    /* Display sizes. */
     --text-d1:   22px;   /* window titles, card names */
     --text-2xl:  44px;   /* h2 */
     --text-3xl:  88px;   /* page h1 */
@@ -73,7 +72,7 @@
     --leading-display: 0.95;   /* oversized headings set tight */
     --leading-tight: 1.15;
     --leading-snug:  1.35;
-    --leading-body:  1.7;      /* mono prose needs the air */
+    --leading-body:  1.6;
 
     --track-label:   0.09em;   /* uppercase mono */
     --track-chip:    0.1em;
@@ -130,8 +129,6 @@
     --dur-detent: 110ms;
     --dur-slow:   220ms;
     --dur-reveal: 480ms;   /* scroll-in, once per element */
-    --dur-boot:   2000ms;  /* the boot screen's count, 0 to 100% */
-    --dur-boot-hold: 3000ms;  /* held at 100% — the boot screen says so; keep them equal */
     --dur-blink:  1000ms;  /* cursor and LIVE lamp, stepped */
     --ease-detent: cubic-bezier(0.2, 0.9, 0.3, 1.2);  /* slight overshoot */
     --ease-out:    cubic-bezier(0.2, 0, 0.1, 1);
@@ -148,6 +145,5 @@
     --z-sticky:  100;
     --z-overlay: 200;
     --z-toast:   300;
-    --z-boot:    400;
   }
 }

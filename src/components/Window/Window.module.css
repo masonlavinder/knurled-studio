@@ -67,7 +67,7 @@
     flex: 1;
     min-width: 0;
     overflow: hidden;
-    font-family: var(--font-display);
+    font-family: var(--font-mono);
     font-size: var(--text-xs);
     line-height: 1.4;
     letter-spacing: 0.04em;

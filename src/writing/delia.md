@@ -121,7 +121,13 @@ You could have this load one thing and then never change it. I wrote an app to m
 
 You pick a background, then stack things on top of it: clock, date, weather, a scrolling message. Each one gets its own color and font, and you can move it around.
 
-There are two programs on the Pi. Driving the LEDs needs root, and I didn't want a web server running as root on my WiFi. So I made a small renderer that controls the panel and a separate web app that sends it requests like this:
+### It Stays on My WiFi
+
+The Pi serves the app itself, so there's no cloud server and nothing to install. Anyone in my house can open `delia.local` on their phone and change the screen (for better or worse).
+
+There's no login, so what keeps it secure is that it's not on the public internet. You have to be on my WiFi to even load the page. The Pi does go out to get things like weather, planes, and AI backgrounds, but nobody outside can get in to the app. Just don't open it up on your router if you build one.
+
+And if someone on my WiFi does mess with it, the app can only change what's on the screen. Driving the LEDs needs root, and I didn't want a web server running as root. So there are two programs on the Pi. I made a small renderer that controls the panel and a separate web app that sends it requests like this:
 
 ```json
 {

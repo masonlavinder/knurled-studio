@@ -171,9 +171,9 @@ The model fills out a contract instead: this subject, these bubbles, this direct
 
 For the prebuilt backgrounds I made, I used Python scripts to create the animated GIFs and stuff.
 
-I set a limit of 20 new ones a day because there's no login (and I don't want a surprise bill).
+I set a limit of 20 new ones a day because there's no login (and I don't want a surprise bill). I also used Cloudflare because I already use it for a bunch of my side projects, and they have the models I need with a small free tier.
 
-We can also make graphics for holidays and special occasions. So far I have a pumpkin for Halloween, a tree for Christmas, and we used it for a birthday.
+We can also make graphics for holidays and special occasions. I made a bunch: a pumpkin for Halloween, a tree for Christmas, fireworks for New Year's, falling leaves for fall, and more.
 
 ![Six backgrounds as the panel draws them: a rocket, an aurora, fireworks, a pumpkin, a Christmas tree, and a starfield.](/writing/delia/backgrounds.png)
 

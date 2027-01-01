@@ -224,6 +224,9 @@ The filename must equal the frontmatter `slug`, which is enforced at load.
 Rendered with react-markdown + remark-gfm. The body must **not** open with an
 `# h1`; the page heading already is one.
 
+Images live in `public/writing/<slug>/` and are referenced from the root.
+Strip metadata before adding a photo: phones write GPS coordinates into them.
+
 ## The mark
 
 `<Mark>` is a chamfered square with the knurl cut into it — both signature
@@ -346,7 +349,8 @@ means one thing, and the build cannot drift from what the page renders.
 
 ### The social card
 
-`public/og.png` is 1200×630 and every page points at it. Its source
+`public/og.png` is 1200×630 and every page points at it, except a post that
+sets `image` and `imageAlt` in its frontmatter; that card is also 1200×630. Its source
 is `scripts/og-card.html`, which is **not** in `public/` — a file there would
 ship to the site — and the regeneration command is in a comment at the top.
 

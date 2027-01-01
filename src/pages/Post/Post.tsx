@@ -33,7 +33,9 @@ export function Post() {
         ))}
       </div>
 
-      <PageHead title={post.title} />
+      <div className={styles.title}>
+        <PageHead title={post.title} />
+      </div>
 
       <div className={styles.markdown}>
         <Markdown remarkPlugins={[remarkGfm]}>{post.body}</Markdown>

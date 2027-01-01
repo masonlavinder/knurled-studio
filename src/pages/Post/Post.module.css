@@ -26,6 +26,12 @@
     color: var(--rule);
   }
 
+  /* Post titles are sentences, and at full size a long word is wider than a
+     phone and breaks in the middle. Full size returns at about 670px. */
+  .title h1 {
+    font-size: min(12vw, var(--text-3xl));
+  }
+
   /* Markdown body. react-markdown emits plain elements, so this is the one
      place descendant selectors are the right tool — there are no class names
      to attach to. */
@@ -48,6 +54,18 @@
     padding-top: var(--space-4);
     font-size: var(--text-base);
     color: var(--text-muted);
+  }
+
+  .markdown img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  .markdown th,
+  .markdown td {
+    padding: var(--space-1) var(--space-6) var(--space-1) 0;
+    text-align: left;
   }
 
   .markdown ul,

@@ -21,7 +21,7 @@
  * .nojekyll stops Pages running the output through Jekyll, which would drop
  * any path segment beginning with an underscore.
  */
-import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
+import { access, mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -39,6 +39,7 @@ const ORIGIN = `https://${host}`;
 
 const SITE_NAME = 'Knurled Studio';
 const OG_IMAGE = `${ORIGIN}/og.png`;
+const OG_IMAGE_ALT = 'The Knurled Studio mark and wordmark.';
 
 /**
  * Meta descriptions are one line. Copy is written for the page first and
@@ -85,6 +86,20 @@ const postFiles = (await readdir(resolve(appRoot, 'src/writing'))).filter((name)
   name.endsWith('.md'),
 );
 
+/**
+ * A post may carry its own 1200×630 social card: `image`, a path under
+ * public/, with `imageAlt`. Without one it shares the studio's. A path that
+ * names no file throws, because a broken card is invisible until it is shared.
+ */
+async function cardFor(path, fields) {
+  const image = fields.get('image');
+  if (image === undefined) {
+    return {};
+  }
+  await access(resolve(appRoot, `public${image}`));
+  return { image, imageAlt: requireField(path, 'imageAlt', fields.get('imageAlt')) };
+}
+
 const posts = await Promise.all(
   postFiles.map(async (name) => {
     const path = `src/writing/${name}`;
@@ -94,6 +109,7 @@ const posts = await Promise.all(
       title: requireField(path, 'title', fields.get('title')),
       excerpt: requireField(path, 'excerpt', fields.get('excerpt')),
       date: requireDate(path, fields.get('publishDate')),
+      ...(await cardFor(path, fields)),
     };
   }),
 );
@@ -132,6 +148,8 @@ const routes = [
     description: clamp(post.excerpt),
     type: 'article',
     date: post.date,
+    image: post.image,
+    imageAlt: post.imageAlt,
   })),
 ];
 
@@ -146,6 +164,8 @@ function headFor(route) {
   // read "Knurled Studio · Knurled Studio".
   const title = route.path === '' ? route.title : `${route.title} · ${SITE_NAME}`;
   const type = route.type ?? 'website';
+  const image = route.image === undefined ? OG_IMAGE : `${ORIGIN}${route.image}`;
+  const imageAlt = route.imageAlt ?? OG_IMAGE_ALT;
 
   const tags = [
     `<title>${attr(title)}</title>`,
@@ -156,10 +176,10 @@ function headFor(route) {
     `<meta property="og:title" content="${attr(title)}" />`,
     `<meta property="og:description" content="${attr(route.description)}" />`,
     `<meta property="og:url" content="${attr(url)}" />`,
-    `<meta property="og:image" content="${attr(OG_IMAGE)}" />`,
+    `<meta property="og:image" content="${attr(image)}" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
-    `<meta property="og:image:alt" content="The Knurled Studio mark and wordmark." />`,
+    `<meta property="og:image:alt" content="${attr(imageAlt)}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
   ];
 

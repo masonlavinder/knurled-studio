@@ -123,7 +123,7 @@ You pick a background, then stack things on top of it: clock, date, weather, a s
 
 ### It Stays on My WiFi
 
-The Pi serves the app itself, so there's no cloud server and nothing to install. Anyone in my house can open `delia.local` on their phone and change the screen (for better or worse).
+The Pi serves the app itself, so there's no cloud server and nothing to install. Anyone in my house can open `delia.local:8080` on their phone and change the screen (for better or worse).
 
 There's no login, so what keeps it secure is that it's not on the public internet. You have to be on my WiFi to even load the page. The Pi does go out to get things like weather, planes, and AI backgrounds, but nobody outside can get in to the app. Just don't open it up on your router if you build one.
 
